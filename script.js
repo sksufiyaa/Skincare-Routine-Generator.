@@ -1,0 +1,1 @@
+alert("Welcome to Skin Care Routine Generator");
