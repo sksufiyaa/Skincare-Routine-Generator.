@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard | GlowCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#fff3f7;color:#542638}.navbar{min-height:82px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#e889a8,#f8b9cc,#ffdce7);border-bottom:4px solid #d96f92;box-shadow:0 5px 20px rgba(180,70,110,.15)}.logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:700;color:#7d294b}.logo-icon{font-size:32px}.welcome{color:#6d3045;font-weight:600}.dashboard{width:94%;max-width:1250px;margin:45px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.card{min-height:260px;background:rgba(255,255,255,.96);border:1px solid #efbfd0;border-radius:25px;padding:30px 25px;text-align:center;box-shadow:0 10px 28px rgba(180,80,120,.12);transition:.25s}.card:hover{transform:translateY(-7px);box-shadow:0 15px 32px rgba(180,80,120,.2)}.icon{width:70px;height:70px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#f3a1bd,#ffe0e9);color:#a3365d;font-size:32px}.card h2{margin:5px 0 10px;color:#913052;font-size:23px}.card p{min-height:45px;color:#704354;line-height:1.5;font-size:14px}.card a{text-decoration:none}.card button{margin-top:12px;padding:11px 25px;border:0;border-radius:13px;background:linear-gradient(135deg,#d95782,#b93664);color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 6px 15px rgba(180,60,100,.18)}.card button:hover{transform:translateY(-2px);box-shadow:0 9px 18px rgba(180,60,100,.25)}.flower{position:fixed;font-size:40px;opacity:.25;pointer-events:none;z-index:-1}.flower1{left:15px;top:140px}.flower2{right:20px;bottom:60px}@media(max-width:900px){.dashboard{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.navbar{padding:18px;flex-direction:column;gap:8px;text-align:center}.logo{font-size:24px}.dashboard{grid-template-columns:1fr;width:90%}}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="logo"><span class="logo-icon">🌸</span>GlowCare</div><div class="welcome">Welcome, {{ username }} 🎀</div></nav>
+<div class="flower flower1">🌸</div><div class="flower flower2">🌸</div>
+<div class="dashboard">
+<div class="card"><div class="icon">👤</div><h2>Profile</h2><p>Manage your personal information.</p><a href="/profile"><button>Open</button></a></div>
+<div class="card"><div class="icon">✨</div><h2>Generate Routine</h2><p>Get your personalized skincare routine.</p><a href="/generate"><button>Generate</button></a></div>
+<div class="card"><div class="icon">☀️</div><h2>Morning Routine</h2><p>Start your day with healthy skin.</p><a href="/morning"><button>View</button></a></div>
+<div class="card"><div class="icon">🌙</div><h2>Night Routine</h2><p>Follow your night skincare routine.</p><a href="/night"><button>View</button></a></div>
+<div class="card">
+    <div class="icon">🔍</div>
+    <h2>Skin Analysis</h2>
+    <p>Understand your skin with personalized insights.</p>
+    <a href="/skin-analysis"><button>View Analysis</button></a>
+</div>
+<div class="card"><div class="icon">📊</div><h2>Skin Care Report</h2><p>View your skin reports, routine history and activity.</p><a href="/report"><button>View Report</button></a></div>
+</div>
+</body>
+</html>

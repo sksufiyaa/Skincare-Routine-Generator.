@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GlowCare</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at 15% 20%, #ffd6e3 0, transparent 28%),
+                radial-gradient(circle at 85% 80%, #f8bdd0 0, transparent 30%),
+                linear-gradient(135deg, #fff5f8, #ffe4ed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #542638;
+        }
+        .box {
+            width: 90%;
+            max-width: 430px;
+            background: rgba(255,255,255,0.94);
+            padding: 40px 35px;
+            border-radius: 30px;
+            border: 1px solid #efb5c9;
+            box-shadow:
+                0 15px 40px rgba(170,70,110,0.18);
+            text-align: center;
+        }
+        .logo {
+            font-size: 45px;
+            margin-bottom: 5px;
+        }
+        h1 {
+            margin: 0;
+            color: #8d3152;
+            font-size: 30px;
+        }
+        .subtitle {
+            color: #875064;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #713148;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e5b2c5;
+            border-radius: 14px;
+            outline: none;
+            background: #fff8fa;
+            font-size: 15px;
+        }
+        input:focus {
+            border-color: #d95782;
+            box-shadow:
+            0 0 0 3px rgba(217,87,130,0.12);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 15px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #d95782,
+                    #b93664
+                );
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow:
+                0 8px 18px rgba(180,60,100,0.2);
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+        .signup {
+            margin-top: 22px;
+            color: #704354;
+        }
+        .signup a {
+            color: #b93664;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #8d3152;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .flower {
+            position: fixed;
+            font-size: 45px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .flower1 {
+            left: 5%;
+            top: 12%;
+        }
+        .flower2 {
+            right: 6%;
+            bottom: 12%;
+        }
+        @media(max-width:500px) {
+            .box {
+                padding: 32px 22px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flower flower1">🌸</div>
+    <div class="flower flower2">🎀</div>
+    <div class="box">
+        <div class="logo">🌸</div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">
+            Continue your GlowCare journey 🎀
+        </p>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p style="color:#b93664;">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <form method="POST" action="/login">
+            <div class="input-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+            <button class="login-btn" type="submit">
+                Login 🌸
+            </button>
+        </form>
+        <div class="signup">
+            Don't have an account?
+            <a href="/signup">Create Account</a>
+        </div>
+        <a class="back" href="/">
+            ← Back to GlowCare
+        </a>
+    </div>
+</body>
+</html>

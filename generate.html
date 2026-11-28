@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Generate Skin Care Routine | GlowCare</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff3f7;color:#542638}
+.header{text-align:center;padding:30px;background:linear-gradient(135deg,#f4a6c0,#ffdce7);border-bottom:4px solid #e58aaa}
+.header h1{margin:0;color:#8d3152}
+.container{width:92%;max-width:850px;margin:35px auto}
+.card{background:white;border:1px solid #f0bfd0;border-radius:25px;padding:30px;box-shadow:0 10px 30px #b450781f}
+h2{text-align:center;color:#9a3157}
+.subtitle{text-align:center;margin-bottom:25px}
+.group{margin-bottom:18px}
+label{display:block;margin-bottom:7px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #e8b7c9;border-radius:12px;background:#fff8fa}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:15px;background:#c63e6b;color:white;font-size:17px;font-weight:bold}
+.back{display:block;text-align:center;margin-top:18px;color:#b63f68;text-decoration:none}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🌸 Generate Skin Care Routine</h1>
+<p>Create your personalized GlowCare routine ✨</p>
+</div>
+<div class="container">
+<div class="card">
+<h2>🎀 Tell Us About Your Skin</h2>
+<p class="subtitle">We'll create a routine based on your answers 🌷</p>
+<form method="POST" action="/generate">
+<div class="group">
+<label>👤 Name</label>
+<input type="text" name="name" placeholder="Enter your name" required>
+</div>
+<div class="row">
+<div class="group">
+<label>🎂 Age</label>
+<input type="number" name="age" placeholder="Your age" required>
+</div>
+<div class="group">
+<label>🌸 Gender</label>
+<select name="gender" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<div class="row">
+<div class="group">
+<label>🧴 Skin Type</label>
+<select name="skin_type" required>
+<option value="">Select Skin Type</option>
+<option>Oily</option>
+<option>Dry</option>
+<option>Combination</option>
+<option>Normal</option>
+<option>Sensitive</option>
+</select>
+</div>
+<div class="group">
+<label>🌷 Main Concern</label>
+<select name="concern" required>
+<option value="">Select Concern</option>
+<option>Acne</option>
+<option>Dryness</option>
+<option>Oiliness</option>
+<option>Dark Spots</option>
+<option>Dullness</option>
+</select>
+</div>
+</div>
+<div class="group">
+<label>🧠 Stress Level</label>
+<select name="stress">
+<option value="">Select</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+</div>
+<button type="submit">🌸 Generate My Routine ✨</button>
+</form>
+<a href="/dashboard" class="back">← Back to Dashboard</a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Care Routine Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <h1>✨GLOWCARE 💅</h1>
+    <p>Discover the perfect skincare routine according to your skin type.</p>
+</header>
+<section class="container">
+    <div class="left">
+        <h2>Generate Your Routine</h2>
+        <form action="/generate" method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+            <label>Age</label>
+            <input type="number" name="age" placeholder="Enter your age" required>
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value=Select</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <label>Skin Type</label>
+            <select name="skin_type" required>
+                <option value="">Select Skin Type</option>
+                <option>Oily</option>
+                <option>Dry</option>
+                <option>Combination</option>
+                <option>Normal</option>
+                <option>Sensitive</option>
+                <option>Dehydrated</option>
+                <option>mature</option>
+            </select>
+            <label>Main Concern</label>
+            <select name="concern" required>
+                <option value="">Select Concern</option>
+                <option>Acne</option>
+                <option>Pigmentation</option>
+                <option>Dark Spots</option>
+                <option>Tan</option>
+                <option>Dull Skin</option>
+                <option>Pimples</option>      
+            <option>large pores</option>
+            <label>Skin Sensitivity</label>
+<select name="sensitivity">
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+</select>
+<label>Sleep Duration</label>
+<select name="sleep">
+    <option>Less than 5 Hours</option>
+    <option>5–6 Hours</option>
+    <option>6–8 Hours</option>
+    <option>More than 8 Hours</option>
+</select>
+<label>Sun Exposure</label>
+<select name="sun">
+    <option>Rarely</option>
+    <option>1–2 Hours</option>
+    <option>3–5 Hours</option>
+    <option>More than 5 Hours</option>
+</select>
+<label>Diet Type</label>
+<select name="diet">
+<option>Vegetarian</option>
+<option>Non-Vegetarian</option>
+<option>Vegan</option>
+</select>
+<label>Stress Level</label>
+<select name="stress">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+<label>Do you already follow a skincare routine?</label>
+<select name="routine">
+<option>Yes</option>
+<option>No</option>
+</select>
+<label>Any Skin Allergies?</label>
+<input type="text" name="allergy" placeholder="Example: Fragrance, Alcohol, None">
+<label>Current Skincare Products</label>
+<input type="text" name="products" placeholder="Example: Cleanser, Moisturizer">
+<label>Do you use Sunscreen?</label>
+<select name="sunscreen">
+    <option>Always</option>
+    <option>Sometimes</option>
+    <option>Never</option>
+</select>
+<label>How often do you wash your face?</label>
+<select name="facewash">
+    <option>Once a day</option>
+    <option>Twice a day</option>
+    <option>More than twice</option>
+</select>
+<label>Do you smoke?</label>
+<select name="smoking">
+    <option>No</option>
+    <option>Occasionally</option>
+    <option>Yes</option>
+</select>
+<label>Do you consume alcohol?</label>
+<select name="alcohol">
+    <option>No</option>
+    <option>Occasionally</option>
+    <option>Yes</option>
+</select>
+<label>How often do you eat junk food?</label>
+<select name="junkfood">
+    <option>Rarely</option>
+    <option>1-2 Times/Week</option>
+    <option>3-5 Times/Week</option>
+    <option>Daily</option>
+</select>
+<label>Upload Your Face Photo (Optional)</label>
+<input type="file" name="photo" accept="image/*">
+            <button type="submit">Generate Routine</button>
+        </form>
+    </div>
+    <div class="right">
+        <img src="{{ url_for('static', filename='images/skincare.png') }}" alt="Skin Care">
+    </div>
+</section>
+<script>
+let currentStep = 1;
+const totalSteps = 20;
+function showStep(step) {
+    document.querySelectorAll(".step").forEach(function(s) {
+        s.classList.remove("active");
+    });
+    const current = document.getElementById("step" + step);
+    if (current) {
+        current.classList.add("active");
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+}
+function nextStep() {
+    if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+    }
+}
+function prevStep() {
+    if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+    }
+}
+window.addEventListener("DOMContentLoaded", function() {
+    showStep(currentStep);
+});
+</script>
+</body>
+</html>
+</body>
+</html>

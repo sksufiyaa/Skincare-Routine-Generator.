@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Profile | GlowCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#fff3f7;color:#542638}.header{background:linear-gradient(135deg,#f4a6c0,#ffdce7);padding:35px 20px;text-align:center;border-bottom:4px solid #e58aaa}.header h1{margin:0;color:#8d3152;font-size:36px}.header p{margin:8px 0 0;color:#71384b}.container{width:92%;max-width:650px;margin:40px auto}.profile-card{background:#fff;border:1px solid #f0bfd0;border-radius:28px;padding:35px;text-align:center;box-shadow:0 10px 30px rgba(180,80,120,.13)}.profile-icon{width:105px;height:105px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#f3a2bd,#ffdce7);border:5px solid #efb1c7;font-size:48px;box-shadow:0 7px 20px rgba(190,70,110,.18)}.profile-card h2{margin:5px 0;color:#9a3157;font-size:28px}.subtitle{color:#815064;margin-bottom:30px}.info-box{text-align:left;background:#fff7fa;border:1px solid #f1c4d2;border-radius:18px;padding:18px;margin:15px 0}.info-label{color:#a23c60;font-size:13px;font-weight:600;margin-bottom:5px}.info-value{color:#542638;font-size:16px;word-break:break-word}.back-btn,.logout-btn{display:block;width:100%;text-decoration:none;text-align:center;font-weight:600;border-radius:16px}.back-btn{margin-top:25px;padding:15px;color:#fff;background:linear-gradient(135deg,#d95782,#b93664);box-shadow:0 7px 18px rgba(180,60,100,.2)}.logout-btn{margin-top:12px;padding:14px;border:1px solid #e8a5bb;background:#fff0f5;color:#a33b60}.flower{position:fixed;font-size:38px;opacity:.25;pointer-events:none}.flower1{left:18px;top:150px}.flower2{right:20px;bottom:80px}@media(max-width:600px){.profile-card{padding:25px 18px}.header h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="header"><h1>🌸 My Profile</h1><p>Your GlowCare account 💗</p></div>
+<div class="flower flower1">🌸</div><div class="flower flower2">🌸</div>
+<div class="container">
+<div class="profile-card">
+<div class="profile-icon">🎀</div>
+<h2>{{ user["name"] }}</h2>
+<p class="subtitle">Welcome to your skincare journey 🌷</p>
+<div class="info-box"><div class="info-label">👤 NAME</div><div class="info-value">{{ user["name"] }}</div></div>
+<div class="info-box"><div class="info-label">✉️ EMAIL</div><div class="info-value">{{ user["email"] }}</div></div>
+<div class="info-box"><div class="info-label">🌸 USER ID</div><div class="info-value">#{{ user["id"] }}</div></div>
+<a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+</div>
+</body>
+</html>

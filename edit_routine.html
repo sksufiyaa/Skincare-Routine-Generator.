@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Routine</title>
+</head>
+<body>
+<h2>✎ Edit Routine</h2>
+<form method="POST">
+    <label>Skin Type</label>
+    <input type="text" name="skin_type"
+           value="{{ routine.skin_type }}" required>
+    <label>Concern</label>
+    <input type="text" name="concern"
+           value="{{ routine.concern }}" required>
+    <button type="submit">Save Changes</button>
+    <a href="{{ url_for('report') }}">Cancel</a>
+</form>
+</body>
+</html>

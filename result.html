@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Care Report</title>
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#fff3f7;
+    color:#542638;
+    margin:0;
+}
+.navbar{
+    padding:15px 30px;
+    background:#f4a6c0;
+    display:flex;
+    justify-content:space-between;
+}
+.navbar a button,
+.action-buttons button{
+    padding:10px 18px;
+    border:0;
+    border-radius:10px;
+    cursor:pointer;
+}
+.result-container{
+    max-width:900px;
+    margin:30px auto;
+    padding:20px;
+}
+.card{
+    background:white;
+    padding:25px;
+    margin:20px 0;
+    border-radius:18px;
+    box-shadow:0 5px 15px #ddd;
+}
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+h1,h2{
+    color:#9a3157;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:left;
+}
+.action-buttons{
+    text-align:center;
+    margin:25px;
+}
+@media(max-width:600px){
+    .grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <b>🌸 SkinCare AI</b>
+    <div>
+        <a href="/dashboard"><button>Dashboard</button></a>
+        <a href="/logout"><button>Logout</button></a>
+    </div>
+</nav>
+<div class="result-container">
+<h1>🌸 Your Skin Care Report</h1>
+<p>Personalized according to your skin analysis.</p>
+<div class="card">
+<h2>👤 User Information</h2>
+<div class="grid">
+<div><b>Name</b><p>{{ name }}</p></div>
+<div><b>Age</b><p>{{ age }}</p></div>
+<div><b>Gender</b><p>{{ gender }}</p></div>
+<div><b>Skin Type</b><p>{{ skin_type }}</p></div>
+<div><b>Main Concern</b><p>{{ concern }}</p></div>
+<div><b>Sleep</b><p>{{ sleep }}</p></div>
+<div><b>Stress</b><p>{{ stress }}</p></div>
+</div>
+</div>
+<div class="card">
+<h2>⭐ Skin Health Score</h2>
+<h1>88 / 100</h1>
+<p>Your skin is healthy. Maintain a consistent skincare routine.</p>
+</div>
+<div class="card">
+<h2>🌞 Morning Routine</h2>
+<p><b>1. Cleanser</b> – Use a gentle cleanser.</p>
+<p><b>2. Toner</b> – Use an alcohol-free toner.</p>
+<p><b>3. Serum</b> – Use a suitable serum.</p>
+<p><b>4. Moisturizer</b> – Keep your skin hydrated.</p>
+<p><b>5. Sunscreen</b> – Apply sunscreen before going outside.</p>
+</div>
+<div class="card">
+<h2>🌙 Night Routine</h2>
+
+<p><b>1. Cleanser</b> – Remove dirt and sunscreen.</p>
+<p><b>2. Treatment</b> – Use a suitable treatment.</p>
+<p><b>3. Moisturizer</b> – Apply moisturizer.</p>
+<p><b>4. Lip Care</b> – Apply lip balm.</p>
+</div>
+<div class="card">
+<h2>😴 Sleep Recommendation</h2>
+<p>Recommended sleep: <b>{{ sleep }}</b></p>
+<p>Good sleep supports overall skin health.</p>
+</div>
+<div class="card">
+<h2>🍎 Diet Suggestions</h2>
+<ul>
+<li>Eat fruits and vegetables.</li>
+<li>Include protein-rich foods.</li>
+<li>Drink enough water.</li>
+<li>Limit sugary and junk foods.</li>
+</ul>
+</div>
+<div class="card">
+<h2>💡 Daily Skincare Tips</h2>
+<ul>
+<li>Clean your face regularly.</li>
+<li>Apply sunscreen during the day.</li>
+<li>Avoid touching your face frequently.</li>
+<li>Keep towels and pillow covers clean.</li>
+<li>Stay consistent with your routine.</li>
+</ul>
+</div>
+<div class="card">
+<h2>🧴 Recommended Ingredients</h2>
+<ul>
+<li>Vitamin C – Brightening</li>
+<li>Niacinamide – Oil control</li>
+<li>Hyaluronic Acid – Hydration</li>
+<li>Ceramides – Skin barrier support</li>
+<li>Salicylic Acid – Acne-prone skin</li>
+</ul>
+</div>
+<div class="card">
+<h2>⭐ Product Recommendations</h2>
+<table>
+<tr>
+<th>Category</th>
+<th>Recommendation</th>
+</tr>
+<tr>
+<td>Cleanser</td>
+<td>Gentle Face Cleanser</td>
+</tr>
+<tr>
+<td>Moisturizer</td>
+<td>Hydrating Moisturizer</td>
+</tr>
+<tr>
+<td>Sunscreen</td>
+<td>SPF 30+ Broad-Spectrum Sunscreen</td>
+</tr> <tr>
+<td>Serum</td>
+<td>Vitamin C / Niacinamide</td>
+</tr>
+</table>
+</div>
+<div class="action-buttons">
+<a href="/dashboard">
+<button>⬅ Back to Dashboard</button>
+</a>
+<button onclick="window.print()">
+📄 Print Report
+</button>
+</div>
+</div>
+<footer style="text-align:center;padding:20px;">
+© 2026 SkinCare AI ❤️
+</footer>
+</body>
+</html>
